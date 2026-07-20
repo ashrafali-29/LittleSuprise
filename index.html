@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>To My Thangapulla ❤️ — A Letter From Your Anna</title>
+<meta name="description" content="A private digital scrapbook made with love, for my little sister.">
+<meta name="robots" content="noindex, nofollow">
+
+<!-- Google Fonts: Cormorant Garamond + Dancing Script (display) / Poppins (body) / Noto Sans Tamil (letter) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Dancing+Script:wght@500;700&family=Poppins:wght@300;400;500;600;700&family=Noto+Sans+Tamil:wght@400;500;600&display=swap" rel="stylesheet">
+
+<!-- AOS (Animate on Scroll) -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.min.css" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- =====================================================
+     AMBIENT LAYER — floating hearts & sparkles (global)
+     ===================================================== -->
+<div class="ambient-layer" id="ambientLayer" aria-hidden="true"></div>
+
+<!-- =====================================================
+     FLOATING MUSIC PLAYER
+     ===================================================== -->
+<div class="music-player" id="musicPlayer" aria-label="Background music player">
+  <button class="music-toggle" id="musicToggle" aria-label="Play or pause music">
+    <svg class="icon icon-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+    <svg class="icon icon-pause" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+  </button>
+  <div class="music-info">
+    <div class="music-title">Our Song</div>
+    <div class="music-progress-track" id="progressTrack">
+      <div class="music-progress-fill" id="progressFill"></div>
+    </div>
+  </div>
+  <div class="music-volume">
+    <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M3 10v4h4l5 5V5L7 10H3zm13.5 2A4.5 4.5 0 0 0 14 7.97v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+    <input type="range" id="volumeSlider" min="0" max="100" value="55" aria-label="Volume">
+  </div>
+  <!-- Replace /audio/background-music.mp3 with your own track if desired -->
+  <audio id="bgAudio" src="audio/background-music.mp3" preload="metadata" loop></audio>
+</div>
+
+<!-- =====================================================
+     HERO
+     ===================================================== -->
+<header class="hero" id="hero">
+  <div class="hero-bg">
+    <img src="images/hero-baby.jpg" alt="Anna and Thangachi, from the very beginning" loading="eager">
+    <div class="hero-scrim"></div>
+    <div class="hero-vignette"></div>
+  </div>
+
+  <div class="hero-sparkle-field" id="heroSparkles" aria-hidden="true"></div>
+
+  <div class="hero-content">
+    <p class="hero-eyebrow" data-reveal>a little something, just for you</p>
+    <h1 class="hero-title" data-reveal>To My<br><span class="script">Thangapulla</span> <span class="heart-emoji">❤️</span></h1>
+    <p class="hero-subtitle" data-reveal>A little corner of the internet made with all my love.</p>
+    <button class="btn-glow" id="beginBtn" data-reveal>
+      <span>Begin Our Memories</span> <span class="heart-emoji">❤️</span>
+    </button>
+  </div>
+
+  <div class="scroll-indicator" aria-hidden="true">
+    <span></span>
+    <p>scroll</p>
+  </div>
+</header>
+
+<main>
+
+  <!-- =====================================================
+       INTRO STRIP
+       ===================================================== -->
+  <section class="intro-strip">
+    <p data-aos="fade-up">Every scroll on this page holds a piece of us — every photo, every year, every silly fight and every "sorry" after. This is for you, <span class="gold-text">Thangoo</span>.</p>
+  </section>
+
+  <!-- =====================================================
+       OUR MEMORIES — MASONRY GALLERY
+       ===================================================== -->
+  <section class="section gallery-section" id="memories">
+    <div class="section-head" data-aos="fade-up">
+      <p class="section-eyebrow">a scrapbook, scattered</p>
+      <h2 class="section-title">Our Memories</h2>
+      <p class="section-sub">Every frame here is us — no filters needed when the moment was already this good.</p>
+    </div>
+
+    <div class="masonry" id="masonryGrid">
+      <!-- Replace / add photos here. Each figure needs a src + a short caption -->
+      <figure class="m-item" data-aos="fade-up" data-aos-delay="0"><img src="images/mall-christmas.jpg" alt="Thangachi at the mall, all dressed up" loading="lazy"><figcaption>Dressed up & glowing ✨</figcaption></figure>
+      <figure class="m-item" data-aos="fade-up" data-aos-delay="50"><img src="images/park-bench.jpg" alt="Thangachi lost in her phone on a park bench" loading="lazy"><figcaption>Lost in her own little world</figcaption></figure>
+      <figure class="m-item" data-aos="fade-up" data-aos-delay="100"><img src="images/henna-hand.jpg" alt="Thangachi showing off her henna" loading="lazy"><figcaption>Henna & that shy smile</figcaption></figure>
+      <figure class="m-item" data-aos="fade-up" data-aos-delay="150"><img src="images/playful-selfie.jpg" alt="Anna teasing Thangachi in a selfie" loading="lazy"><figcaption>Anna being Anna 😄</figcaption></figure>
+      <figure class="m-item" data-aos="fade-up" data-aos-delay="200"><img src="images/anna-x-thangachi.jpg" alt="Anna and Thangachi, best siblings ever" loading="lazy"><figcaption>Best siblings, always</figcaption></figure>
+      <figure class="m-item" data-aos="fade-up" data-aos-delay="250"><img src="images/mohamed-x-monisha.jpg" alt="A quiet moment together" loading="lazy"><figcaption>Just us, being close</figcaption></figure>
+      <figure class="m-item" data-aos="fade-up" data-aos-delay="300"><img src="images/monisha-thangooo.jpg" alt="Thangachi, standing tall and beautiful" loading="lazy"><figcaption>My Thangoo, all grown up</figcaption></figure>
+      <figure class="m-item" data-aos="fade-up" data-aos-delay="350"><img src="images/my-sis.jpg" alt="My sister" loading="lazy"><figcaption>My favourite person</figcaption></figure>
+      <figure class="m-item" data-aos="fade-up" data-aos-delay="400"><img src="images/hero-baby.jpg" alt="Anna and Thangachi as little kids" loading="lazy"><figcaption>Where it all began 🥺</figcaption></figure>
+      <figure class="m-item" data-aos="fade-up" data-aos-delay="450"><img src="images/anna-thangachi-poster.jpg" alt="Anna and Thangachi collage" loading="lazy"><figcaption>You & me, forever</figcaption></figure>
+    </div>
+
+    <!-- =====================================================
+         NEW PHOTO ROW — premium infinite horizontal carousel
+         (only this row; the masonry grid above is untouched)
+         ===================================================== -->
+    <div class="carousel-wrap" data-aos="fade-up">
+      <div class="carousel-viewport" id="carouselViewport">
+        <div class="carousel-track" id="carouselTrack">
+          <!-- set A -->
+          <figure class="carousel-item"><img src="images/new-01.jpg" alt="A moment together" loading="lazy"></figure>
+          <figure class="carousel-item"><img src="images/new-02.jpg" alt="A candid selfie" loading="lazy"></figure>
+          <figure class="carousel-item"><img src="images/new-03.jpg" alt="Out and about" loading="lazy"></figure>
+          <figure class="carousel-item"><img src="images/new-04.jpg" alt="A silly, happy face" loading="lazy"></figure>
+          <figure class="carousel-item"><img src="images/new-05.jpg" alt="A quiet ride together" loading="lazy"></figure>
+          <figure class="carousel-item"><img src="images/new-06.jpg" alt="A little smile" loading="lazy"></figure>
+          <figure class="carousel-item"><img src="images/new-08.jpg" alt="A playful filter photo" loading="lazy"></figure>
+          <figure class="carousel-item"><img src="images/new-09.jpg" alt="Under the palm trees" loading="lazy"></figure>
+          <figure class="carousel-item"><img src="images/new-10.jpg" alt="Love, always" loading="lazy"></figure>
+          <!-- set B (duplicate for seamless looping — keep identical to set A) -->
+          <figure class="carousel-item" aria-hidden="true"><img src="images/new-01.jpg" alt="" loading="lazy"></figure>
+          <figure class="carousel-item" aria-hidden="true"><img src="images/new-02.jpg" alt="" loading="lazy"></figure>
+          <figure class="carousel-item" aria-hidden="true"><img src="images/new-03.jpg" alt="" loading="lazy"></figure>
+          <figure class="carousel-item" aria-hidden="true"><img src="images/new-04.jpg" alt="" loading="lazy"></figure>
+          <figure class="carousel-item" aria-hidden="true"><img src="images/new-05.jpg" alt="" loading="lazy"></figure>
+          <figure class="carousel-item" aria-hidden="true"><img src="images/new-06.jpg" alt="" loading="lazy"></figure>
+          <figure class="carousel-item" aria-hidden="true"><img src="images/new-08.jpg" alt="" loading="lazy"></figure>
+          <figure class="carousel-item" aria-hidden="true"><img src="images/new-09.jpg" alt="" loading="lazy"></figure>
+          <figure class="carousel-item" aria-hidden="true"><img src="images/new-10.jpg" alt="" loading="lazy"></figure>
+        </div>
+      </div>
+    </div>
+
+    <!-- =====================================================
+         FEATURED MEMORY — touch photo, play a song for her
+         ===================================================== -->
+    <div class="featured-song-wrap" data-aos="fade-up">
+      <button type="button" class="featured-song-card" id="featuredSongCard" aria-label="Play a special song for you">
+        <img src="images/featured-song.jpg" alt="A moment just for you">
+        <div class="featured-song-shine" aria-hidden="true"></div>
+        <div class="featured-song-note" aria-hidden="true">🎵</div>
+      </button>
+      <p class="featured-song-caption">🎵 Touch the Photo and Let This Song Tell You How Much You Mean to Me ❤️</p>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       OUR JOURNEY — VERTICAL TIMELINE
+       ===================================================== -->
+  <section class="section timeline-section" id="journey">
+    <div class="section-head" data-aos="fade-up">
+      <p class="section-eyebrow">year after year</p>
+      <h2 class="section-title">Our Journey</h2>
+      <p class="section-sub">From tiny hands to grown-up hugs — here's us, one year at a time.</p>
+    </div>
+
+    <div class="timeline" id="timelineList">
+      <!-- Each item: photo + title + short editable description -->
+      <div class="t-item" data-aos="fade-up">
+        <div class="t-dot"></div>
+        <div class="t-card glass-card">
+          <img src="images/year-2021.jpg" alt="Us in 2021" loading="lazy">
+          <div class="t-text">
+            <span class="t-year">2021</span>
+            <h3>Just Us Two</h3>
+            <p>Back when the world was smaller and it was just Anna and Thangachi against everything. <em>(edit me)</em></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="t-item" data-aos="fade-up">
+        <div class="t-dot"></div>
+        <div class="t-card glass-card">
+          <img src="images/year-2023.jpg" alt="Us in 2023" loading="lazy">
+          <div class="t-text">
+            <span class="t-year">2023</span>
+            <h3>Growing Up, Together</h3>
+            <p>You were growing taller, funnier, and somehow even more precious to me. <em>(edit me)</em></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="t-item" data-aos="fade-up">
+        <div class="t-dot"></div>
+        <div class="t-card glass-card">
+          <img src="images/year-2024.jpg" alt="Us in 2024" loading="lazy">
+          <div class="t-text">
+            <span class="t-year">2024</span>
+            <h3>Same Smile, New Stories</h3>
+            <p>Different day, same us — still finding reasons to laugh at everything. <em>(edit me)</em></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="t-item" data-aos="fade-up">
+        <div class="t-dot"></div>
+        <div class="t-card glass-card">
+          <img src="images/year-2024-b.jpg" alt="Us again in 2024" loading="lazy">
+          <div class="t-text">
+            <span class="t-year">2024</span>
+            <h3>Wherever, Whenever</h3>
+            <p>Even on ordinary days, being near you made it feel like something worth remembering. <em>(edit me)</em></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="t-item" data-aos="fade-up">
+        <div class="t-dot"></div>
+        <div class="t-card glass-card">
+          <img src="images/year-2025.jpg" alt="Us in 2025" loading="lazy">
+          <div class="t-text">
+            <span class="t-year">2025</span>
+            <h3>Up in the Clouds</h3>
+            <p>Cold winds, foggy hills, and you still leaning your head on my shoulder. <em>(edit me)</em></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="t-item" data-aos="fade-up">
+        <div class="t-dot"></div>
+        <div class="t-card glass-card">
+          <img src="images/year-2025-b.jpg" alt="Us again in 2025" loading="lazy">
+          <div class="t-text">
+            <span class="t-year">2025</span>
+            <h3>Under the Pines</h3>
+            <p>You, me, and a hundred tall trees — one of my favourite quiet days. <em>(edit me)</em></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="t-item" data-aos="fade-up">
+        <div class="t-dot"></div>
+        <div class="t-card glass-card">
+          <img src="images/year-2026.jpg" alt="Us in 2026" loading="lazy">
+          <div class="t-text">
+            <span class="t-year">2026</span>
+            <h3>Right Here, Right Now</h3>
+            <p>Still side by side. Still Anna and Thangachi. Still exactly the same, deep down. <em>(edit me)</em></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       REASONS WHY SHE'S SPECIAL
+       ===================================================== -->
+  <section class="section reasons-section" id="reasons">
+    <div class="section-head" data-aos="fade-up">
+      <p class="section-eyebrow">just a few of many</p>
+      <h2 class="section-title">Reasons You're Special</h2>
+      <p class="section-sub">I could fill a hundred pages. Here's where I'd start.</p>
+    </div>
+
+    <div class="reasons-grid">
+      <div class="reason-card float-card" data-aos="zoom-in" data-aos-delay="0">
+        <div class="reason-icon">🌟</div>
+        <h3>Your Smile</h3>
+        <p>It fixes my worst days without even trying. <em>(edit me)</em></p>
+      </div>
+      <div class="reason-card float-card" data-aos="zoom-in" data-aos-delay="80">
+        <div class="reason-icon">🫂</div>
+        <h3>Your Heart</h3>
+        <p>Soft, honest, and always looking out for everyone but yourself. <em>(edit me)</em></p>
+      </div>
+      <div class="reason-card float-card" data-aos="zoom-in" data-aos-delay="160">
+        <div class="reason-icon">😂</div>
+        <h3>Your Laugh</h3>
+        <p>Loud, real, and completely contagious — I can't help but laugh too. <em>(edit me)</em></p>
+      </div>
+      <div class="reason-card float-card" data-aos="zoom-in" data-aos-delay="240">
+        <div class="reason-icon">💪</div>
+        <h3>Your Strength</h3>
+        <p>You carry so much and still show up for everyone with a smile. <em>(edit me)</em></p>
+      </div>
+      <div class="reason-card float-card" data-aos="zoom-in" data-aos-delay="320">
+        <div class="reason-icon">🎀</div>
+        <h3>Your Stubbornness</h3>
+        <p>Annoying sometimes, but it's exactly what makes you, you. <em>(edit me)</em></p>
+      </div>
+      <div class="reason-card float-card" data-aos="zoom-in" data-aos-delay="400">
+        <div class="reason-icon">🌎</div>
+        <h3>Simply, You</h3>
+        <p>No reason needed — you're my favourite person, full stop. <em>(edit me)</em></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       HIDDEN SURPRISE
+       ===================================================== -->
+  <section class="section surprise-section" id="surprise">
+    <div class="surprise-inner" data-aos="fade-up">
+      <div class="envelope-icon" aria-hidden="true">
+        <svg viewBox="0 0 100 70" width="90" height="63">
+          <rect x="2" y="2" width="96" height="66" rx="6" fill="url(#envGrad)" stroke="#D4AF6A" stroke-width="1.5"/>
+          <path d="M2 8 L50 45 L98 8" fill="none" stroke="#D4AF6A" stroke-width="1.5"/>
+          <circle cx="50" cy="35" r="9" fill="#D4AF6A"/>
+          <text x="50" y="39" font-size="11" fill="#fff" text-anchor="middle" font-family="serif">❤</text>
+          <defs>
+            <linearGradient id="envGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#FFE3F0"/>
+              <stop offset="100%" stop-color="#E8D9FF"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <p class="surprise-hint">a little something sealed away for the days you miss me</p>
+      <button type="button" class="btn-glow btn-surprise" id="surpriseBtn">
+        <span class="heart-emoji">💖</span> <span>Open to Read a Letter from Your Anna</span> <span class="heart-emoji">❤️</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       ENDING
+       ===================================================== -->
+  <section class="ending-section" id="ending">
+    <div class="ending-sparkles" id="endingSparkles" aria-hidden="true"></div>
+    <div class="ending-content" data-aos="fade-up">
+      <p class="ending-big">You'll always have your brother<br>by your side till the very end.</p>
+      <div class="ending-signature">
+        <p>With all my love ❤️</p>
+        <p class="script ending-name">Your Anna</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <p>made with <span class="heart-emoji">❤️</span> for the best Thangachi in the world</p>
+  </footer>
+
+</main>
+
+<!-- =====================================================
+     LETTER MODAL (Hidden Surprise popup)
+     ===================================================== -->
+<div class="letter-modal" id="letterModal" aria-hidden="true">
+  <div class="letter-backdrop" id="letterBackdrop"></div>
+  <div class="letter-glow" aria-hidden="true"></div>
+  <div class="letter-hearts" id="letterHearts" aria-hidden="true"></div>
+
+  <div class="letter-box glass-card" role="dialog" aria-modal="true" aria-label="A letter from your brother">
+    <button type="button" class="letter-close" id="letterClose" aria-label="Close letter">✕</button>
+
+    <!-- Big fallback button shown only if the browser blocks autoplay -->
+    <div class="voice-autoplay-fallback" id="voiceAutoplayFallback">
+      <button type="button" class="btn-glow big-play-btn" id="bigPlayBtn">
+        <span class="heart-emoji">▶</span> <span>Play My Voice</span> <span class="heart-emoji">❤️</span>
+      </button>
+    </div>
+
+    <!-- Premium custom audio player -->
+    <div class="letter-voice-bar" id="letterVoiceBar">
+      <button type="button" class="voice-toggle" id="voiceToggle" aria-label="Play or pause voice message">
+        <svg class="icon icon-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        <svg class="icon icon-pause" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+      </button>
+
+      <div class="voice-info">
+        <span class="voice-label">my voice, while you read</span>
+        <div class="voice-progress-track" id="voiceProgressTrack" role="slider" aria-label="Seek voice recording" tabindex="0">
+          <div class="voice-progress-fill" id="voiceProgressFill"></div>
+          <div class="voice-progress-handle" id="voiceProgressHandle"></div>
+        </div>
+        <div class="voice-time">
+          <span id="voiceCurrentTime">0:00</span><span class="voice-time-sep">/</span><span id="voiceDuration">0:00</span>
+        </div>
+      </div>
+
+      <button type="button" class="voice-replay" id="voiceReplay" aria-label="Replay from the beginning">
+        <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z"/></svg>
+      </button>
+
+      <div class="voice-volume">
+        <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M3 10v4h4l5 5V5L7 10H3zm13.5 2A4.5 4.5 0 0 0 14 7.97v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+        <input type="range" id="voiceVolume" min="0" max="100" value="90" aria-label="Voice volume">
+      </div>
+
+      <!-- Replace audio/annas-voice.m4a with your own recording -->
+      <audio id="voiceAudio" src="audio/annas-voice.m4a" preload="metadata"></audio>
+    </div>
+
+    <div class="letter-scroll">
+      <p class="letter-heading script">For My Thangachi</p>
+      <div class="letter-text" id="letterText"></div>
+      <span class="letter-caret" id="letterCaret">|</span>
+      <button type="button" class="letter-skip" id="letterSkip">Reveal full letter</button>
+    </div>
+  </div>
+</div>
+
+<!-- =====================================================
+     SONG OVERLAY (Featured "touch the photo" song)
+     ===================================================== -->
+<div class="song-overlay" id="songOverlay" aria-hidden="true">
+  <div class="song-overlay-backdrop" id="songOverlayBackdrop"></div>
+  <div class="song-glow" aria-hidden="true"></div>
+  <div class="song-hearts" id="songHearts" aria-hidden="true"></div>
+
+  <div class="song-overlay-box glass-card" role="dialog" aria-modal="true" aria-label="A song for you">
+    <button type="button" class="letter-close" id="songOverlayClose" aria-label="Close song">✕</button>
+    <img class="song-overlay-img" src="images/featured-song.jpg" alt="A moment just for you">
+    <p class="song-overlay-message">This song always reminds me of you.<br>Some feelings are easier to express through music than words. ❤️</p>
+
+    <div class="song-mini-player">
+      <button type="button" class="voice-toggle" id="songToggle" aria-label="Play or pause song">
+        <svg class="icon icon-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        <svg class="icon icon-pause" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+      </button>
+      <div class="song-mini-track" id="songProgressTrack">
+        <div class="song-mini-fill" id="songProgressFill"></div>
+      </div>
+      <span class="song-mini-time"><span id="songCurrentTime">0:00</span><span class="voice-time-sep">/</span><span id="songDuration">0:00</span></span>
+    </div>
+
+    <!-- Replace audio/chinna-thaayaval.mp3 with your own song if you'd like -->
+    <audio id="featuredSongAudio" src="audio/chinna-thaayaval.mp3" preload="metadata"></audio>
+  </div>
+</div>
+
+<!-- =====================================================
+     LIGHTBOX
+     ===================================================== -->
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Close">✕</button>
+  <img src="" alt="" id="lightboxImg">
+</div>
+
+<!-- =====================================================
+     SCRIPTS
+     ===================================================== -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.min.js"></script>
+<script src="letter-data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
